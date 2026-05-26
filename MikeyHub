@@ -1,0 +1,66 @@
+local Rayfield = loadstring(game:HttpGet('https://sirius.menu/rayfield'))()
+
+local Window = Rayfield:CreateWindow({
+    Name = "MikeyHub",
+    LoadingTitle = "MikeyHub",
+    LoadingSubtitle = "by Mikey",
+    ConfigurationSaving = {
+        Enabled = false,
+    },
+    Discord = {
+        Enabled = false,
+    },
+    KeySystem = false,
+})
+
+local Tab = Window:CreateTab("Main", 4483362458)
+
+-- Auto Buy Totems
+Tab:CreateToggle({
+    Name = "Auto Buy Totems",
+    CurrentValue = false,
+    Flag = "AutoBuyTotems",
+    Callback = function(Value)
+        getgenv().AutoBuyTotems = Value
+
+        while getgenv().AutoBuyTotems do
+            local items = {
+                "Salt and Pepper Totem",
+                "Totem of Small Growth",
+                "Totem of Medium Growth",
+                "Gold Totem",
+                "Diamond Totem",
+                "Rainbow Totem"
+            }
+
+            for _, item in pairs(items) do
+                game:GetService("ReplicatedStorage").Remotes.BuyShopItem:FireServer(item, false)
+            end
+
+            task.wait(30)
+        end
+    end,
+})
+
+-- Auto Buy Meat Shop
+Tab:CreateToggle({
+    Name = "Auto Buy Meat Shop",
+    CurrentValue = false,
+    Flag = "AutoBuyMeat",
+    Callback = function(Value)
+        getgenv().AutoBuyMeat = Value
+
+        while getgenv().AutoBuyMeat do
+            local meatItems = {
+                "Raw Demon",
+                "Raw Whole Unicorn"
+            }
+
+            for _, item in pairs(meatItems) do
+                game:GetService("ReplicatedStorage").Remotes.BuyShopItem:FireServer(item, false)
+            end
+
+            task.wait(30)
+        end
+    end,
+})
